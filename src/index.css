@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-studio-bg: #111214;
+  --color-studio-panel: #191b1f;
+  --color-studio-elevated: #22252b;
+  --color-studio-line: rgba(255, 255, 255, 0.08);
+  --color-studio-line-strong: rgba(255, 255, 255, 0.16);
+  --color-studio-ink: #f4f4f6;
+  --color-studio-muted: #9aa0aa;
+  --color-shutter: #f04438;
+  --color-shutter-hover: #f95a4e;
+  --color-armed: #f59e0b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #111214;
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom minimal scrollbars for timeline filmstrip & party gallery */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Safe area helpers for iOS notches and home bars */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Touch-friendly range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].studio-slider:focus-visible {
+  outline: 2px solid #f04438;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  border: 2px solid #111214;
+  margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+input[type="range"].studio-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+input[type="range"].studio-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  border: 2px solid #111214;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Shutter flash animation */
+@keyframes shutter-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.animate-shutter-flash {
+  animation: shutter-flash 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle card arrival animation for live GIF Party wall */
+@keyframes party-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-party-pop {
+  animation: party-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes proj-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Portrait vs landscape subtle grid texture behind canvas stage */
+.stage-backdrop {
+  background-color: #0b0c0e;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Checkerboard preview for transparent/cropped canvas bounds */
+.crop-dim {
+  background-color: rgba(0, 0, 0, 0.62);
+}

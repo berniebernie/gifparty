@@ -1,0 +1,6 @@
+{
+  "name": "StopFrame",
+  "description": "Tablet-ready stop-motion studio with camera capture, shutter timer, smart motion trigger, onion skinning, timeline editing, cropping, GIF/MP4 export, and a live local GIF Party wall.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
